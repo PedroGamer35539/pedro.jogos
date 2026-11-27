@@ -1,48 +1,105 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esfirrasclear</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="app">
+    <!-- Barra superior com dados da partida -->
+    <header class="painel-topo">
+      <div class="titulo-area">
+        <h1>Esfirrasclear</h1>
+        <span class="badge-onda" id="texto-onda">Onda 1 / 6</span>
       </div>
-    </div>
 
-    <script src="game.js"></script>
-  </body>
+      <div class="status-grupo">
+        <div class="stat-box">
+          <span class="stat-label">Pontos</span>
+          <strong id="texto-pontos">0</strong>
+        </div>
+
+        <div class="stat-box">
+          <span class="stat-label">Visual Chef</span>
+          <strong id="texto-nivel-chef">Aprendiz</strong>
+        </div>
+
+        <div class="stat-box popularidade-box">
+          <span class="stat-label">Popularidade</span>
+          <div class="barra-fundo" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="barra-popularidade-wrap">
+            <div class="barra-preenchimento" id="barra-popularidade"></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secundario" id="btn-tema" aria-label="Alternar tema claro e escuro">
+          Tema
+        </button>
+      </div>
+    </header>
+
+    <!-- Dica educativa de Ciências a cada acerto ou erro -->
+    <section class="faixa-educativa" aria-live="polite">
+      <span class="icone-dica" id="icone-feedback">💡</span>
+      <p id="texto-feedback">
+        Escolha o recheio certo (Z, X ou C) e segure o clique no campo para lançar esfirras nutritivas!
+      </p>
+    </section>
+
+    <!-- Área principal onde o parque japonês e os personagens são desenhados -->
+    <section class="palco-wrapper">
+      <canvas id="tela-jogo" width="900" height="440" aria-label="Campo do parque japonês com balcão de esfirras"></canvas>
+
+      <!-- Sobreposição de início ou fim de jogo -->
+      <div class="overlay" id="overlay-tela">
+        <div class="card-overlay">
+          <h2 id="overlay-titulo">Esfirrasclear</h2>
+          <p id="overlay-descricao">
+            Alimente os lutadores de sumô famintos no parque japonês usando a esfirra com o nutriente que cada corpo precisa!
+          </p>
+          <ul class="guia-nutrientes">
+            <li><strong>[Z] Carne (Proteína):</strong> Constrói e recupera os músculos.</li>
+            <li><strong>[X] Queijo (Carboidrato):</strong> Dá energia rápida para o treino.</li>
+            <li><strong>[C] Espinafre (Vitamina):</strong> Protege a saúde e dá imunidade.</li>
+          </ul>
+          <p class="dica-controles">
+            No computador: use <strong>Z, X, C</strong> para trocar o recheio e segure o <strong>botão esquerdo</strong> para disparar.<br>
+            No celular: toque nos botões abaixo e toque/segure no campo!
+          </p>
+          <button type="button" class="btn-principal" id="btn-iniciar">Começar a Servir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controles grandes para celular e computador -->
+    <footer class="painel-controles">
+      <div class="seletor-recheios" role="group" aria-label="Escolha o recheio da esfirra">
+        <button type="button" class="btn-recheio ativo" data-recheio="proteina" id="btn-recheio-proteina">
+          <span class="tecla-atalho">Z</span>
+          <span class="nome-recheio">Carne</span>
+          <span class="sub-nutriente">Proteína (Músculos)</span>
+        </button>
+
+        <button type="button" class="btn-recheio" data-recheio="carboidrato" id="btn-recheio-carboidrato">
+          <span class="tecla-atalho">X</span>
+          <span class="nome-recheio">Queijo</span>
+          <span class="sub-nutriente">Carboidrato (Energia)</span>
+        </button>
+
+        <button type="button" class="btn-recheio" data-recheio="vitamina" id="btn-recheio-vitamina">
+          <span class="tecla-atalho">C</span>
+          <span class="nome-recheio">Espinafre</span>
+          <span class="sub-nutriente">Vitamina (Saúde)</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-disparar" id="btn-disparar">
+        Segurar para Atirar
+      </button>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
