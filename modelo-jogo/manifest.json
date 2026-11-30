@@ -1,0 +1,16 @@
+{
+  "slug": "esfirrasclear",
+  "title": "Esfirrasclear",
+  "author": "Pedro Henrique",
+  "authorClass": "8°C",
+  "discipline": "Ciências",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["ciências", "nutrição", "alimentação saudável", "nutrientes", "agilidade"],
+  "description": "Sirva esfirras nutritivas no parque japonês para lutadores de sumô famintos usando proteínas, carboidratos e vitaminas.",
+  "instructions": "Use Z (Carne/Proteína), X (Queijo/Carboidrato) e C (Espinafre/Vitamina) ou os botões na tela para escolher o recheio certo e segure o clique ou toque para disparar.",
+  "duration": "2 a 4 minutos",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "createdAt": "2026-11-30"
+}
